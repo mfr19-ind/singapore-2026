@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SG 2026" />
+  <title>Singapore 2026 · Farhan, Heena & Ayaan</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --sky: #0369a1;
+      --sky-light: #f0f9ff;
+      --sky-border: #bae6fd;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --green-border: #bbf7d0;
+      --blue: #2563eb;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 138px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      padding-bottom: 10px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: #ccfbf1;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gemini-top {
+      background: #fbbf24;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-sync-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      display: inline-block;
+    }
+
+    .status-dot.offline { background: #fbbf24; }
+    .status-dot.syncing { background: #7dd3fc; }
+
+    .header-subbar {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 0 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hotel-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #f0fdfa;
+      font-weight: 600;
+    }
+
+    .btn-mini-glass {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: rgba(19, 78, 74, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #ccfbf1;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: #115e59;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .main-wrap {
+      padding-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Day Selector Strip */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 13px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .day-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .day-pill.active.rainy {
+      background: var(--sky);
+      border-color: var(--sky);
+    }
+
+    .day-pill-top {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .day-pill.active .day-pill-top { color: #ccfbf1; }
+    .day-pill-date { font-size: 12px; font-weight: 800; white-space: nowrap; margin-top: 2px; }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card.rainy-mode {
+      border-color: #7dd3fc;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 35%);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+    }
+
+    .card-title {
+      margin: 2px 0 4px 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-rainy {
+      flex-shrink: 0;
+      background: var(--sky-light);
+      color: var(--sky);
+      border: 1px solid var(--sky-border);
+      border-radius: 14px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-rainy.active {
+      background: var(--sky);
+      color: #ffffff;
+      border-color: var(--sky);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .badge-teal {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-light);
+      color: #92400e;
+      border-color: var(--amber-border);
+    }
+
+    .badge-green {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .badge-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .badge-purple {
+      background: var(--purple-light);
+      color: var(--purple);
+      border-color: var(--purple-border);
+    }
+
+    .badge-rose {
+      background: var(--rose-light);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    /* Callout Boxes */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .callout-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .callout-purple {
+      background: var(--purple-light);
+      border: 1px solid var(--purple-border);
+      color: #2e1065;
+    }
+
+    .callout-amber {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+    }
+
+    .callout-sky {
+      background: var(--sky-light);
+      border: 1px solid var(--sky-border);
+      color: #0c4a6e;
+      margin-top: 10px;
+    }
+
+    .callout-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    /* Local Things to Do Sequence Box */
+    .sequence-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 13px;
+    }
+
+    .sequence-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .sequence-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .sequence-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 9px 0;
+    }
+
+    .seq-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .seq-item:last-child { margin-bottom: 0; }
+
+    .seq-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .seq-item.done .seq-num {
+      background: var(--green);
+    }
+
+    .seq-item.done .seq-name {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .seq-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .seq-tip {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* Activity Cards */
+    .act-title {
+      margin: 6px 0 4px 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .act-desc {
+      margin: 0 0 10px 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .btn-ticket {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid;
+      flex-shrink: 0;
+    }
+
+    .btn-ticket.booked {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .btn-ticket.tobook {
+      background: var(--amber-light);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 12px;
+    }
+
+    .btn-book-ext {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f59e0b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 12px;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-teal {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dark-pivot {
+      background: #0f172a;
+      color: #fcd34d;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Forms & Inputs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2-responsive { grid-template-columns: 1fr; }
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .chip-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .chip-btn.mall-special.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    /* Hungry Now Grid */
+    .hungry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 600px) {
+      .hungry-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .mini-food-card {
+      background: #fff;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Wallet Banner */
+    .urgent-banner {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #ffffff;
+      color: #78350f;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 12px;
+    }
+
+    /* Checklist */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .check-row:last-child { border-bottom: none; }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .check-label.done {
+      text-decoration: line-through;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Floating Hotel Directions Button */
+    .hotel-fab {
+      position: fixed;
+      bottom: 76px;
+      right: 14px;
+      z-index: 35;
+      background: var(--teal-dark);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      height: 64px;
+    }
+
+    .nav-grid {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 100%;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .nav-icon { font-size: 18px; line-height: 1; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .code-pre {
+      background: #0f172a;
+      color: #6ee7b7;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.4;
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">✨ Updated</div>
+
+  <!-- Sync & Code.gs Setup Modal -->
+  <div id="sync-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:800;">🔄 Live Sync, Gemini & Offline Setup</h3>
+          <p style="margin:2px 0 0 0;font-size:11px;color:#64748b;">Native Google Apps Script sync + field-level timestamp merge</p>
+        </div>
+        <button onclick="toggleModal('sync-modal', false)" style="width:30px;height:30px;border-radius:50%;border:none;background:#f1f5f9;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+
+      <!-- 1. Room & Sync Config -->
+      <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:16px;padding:13px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:800;color:#115e59;text-transform:uppercase;">1. Shared Family Room</span>
+          <span id="modal-sync-badge" class="badge badge-amber">Local Cache</span>
+        </div>
+
+        <label style="display:block;font-size:11px;font-weight:700;color:#115e59;margin-bottom:4px;">Room Code (Same on Farhan & Heena's phones)</label>
+        <input id="room-code-input" class="input" type="text" style="margin-bottom:8px;font-weight:800;text-transform:uppercase;" placeholder="SG2026-FARHAN-HEENA" />
+
+        <label style="display:block;font-size:11px;font-weight:700;color:#115e59;margin-bottom:4px;">Web App URL (Auto-connected inside Google Apps Script)</label>
+        <input id="sync-url-input" class="input" type="url" style="margin-bottom:8px;" placeholder="https://script.google.com/macros/s/.../exec" />
+
+        <label style="display:block;font-size:11px;font-weight:700;color:#115e59;margin-bottom:4px;">Gemini Chat Thread URL</label>
+        <input id="gemini-url-input" class="input" type="url" style="margin-bottom:10px;" placeholder="https://gemini.google.com/app" />
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button onclick="saveSyncSettings()" class="btn-teal" style="flex:1;">Save & Sync Now</button>
+          <button onclick="copyMagicShareLink()" class="btn-outline-teal">📤 Copy Link for Heena</button>
+        </div>
+        <p id="last-sync-time" style="margin:8px 0 0 0;font-size:11px;color:#115e59;font-weight:600;">Auto-syncs on screen unlock (visibilitychange) & every tap</p>
+      </div>
+
+      <!-- 2. Bulletproof Code.gs -->
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:13px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:800;">2. Complete Code.gs (Copy & Paste)</span>
+          <button onclick="copyAppsScriptCode()" class="btn-teal" style="padding:5px 10px;font-size:11px;">📋 Copy Code.gs</button>
+        </div>
+        <p style="margin:0 0 8px 0;font-size:11px;color:#475569;">
+          Uses <code>HtmlService.createHtmlOutputFromFile('index')</code> and public <code>getRoomData</code> / <code>saveRoomData</code> functions.
+        </p>
+        <pre id="apps-script-snippet" class="code-pre">const SHEET_NAME = 'TripSync';
+
+function doGet(e) {
+  const params = (e &amp;&amp; e.parameter) || {};
+  if (params.action === 'load') {
+    return jsonResponse(getRoomData(params.room || 'SG2026-FARHAN-HEENA'));
+  }
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('Singapore 2026 · Farhan, Heena &amp; Ayaan')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse((e &amp;&amp; e.postData &amp;&amp; e.postData.contents) || '{}');
+    return jsonResponse(saveRoomData(body.room || 'SG2026-FARHAN-HEENA', body.state || {}));
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) });
+  }
+}
+
+function getOrCreateSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['RoomCode', 'StateJSON', 'UpdatedAt']);
+  }
+  return sheet;
+}
+
+function getRoomData(room) {
+  const cleanRoom = String(room || 'SG2026-FARHAN-HEENA').toUpperCase();
+  const sheet = getOrCreateSheet_();
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i &lt; data.length; i++) {
+    if (String(data[i][0]).toUpperCase() === cleanRoom) {
+      return {
+        ok: true,
+        room: cleanRoom,
+        state: JSON.parse(data[i][1] || '{}'),
+        updatedAt: data[i][2]
+      };
+    }
+  }
+  return { ok: true, room: cleanRoom, state: null, updatedAt: null };
+}
+
+function saveRoomData(room, incomingState) {
+  const cleanRoom = String(room || 'SG2026-FARHAN-HEENA').toUpperCase();
+  const sheet = getOrCreateSheet_();
+  const data = sheet.getDataRange().getValues();
+  const now = new Date().toISOString();
+  let rowIndex = -1;
+  let existing = {};
+
+  for (let i = 1; i &lt; data.length; i++) {
+    if (String(data[i][0]).toUpperCase() === cleanRoom) {
+      rowIndex = i + 1;
+      try { existing = JSON.parse(data[i][1] || '{}'); } catch (e) { existing = {}; }
+      break;
+    }
+  }
+
+  const merged = mergeStates_(existing, incomingState || {});
+  const json = JSON.stringify(merged);
+  if (rowIndex &gt; 0) {
+    sheet.getRange(rowIndex, 2, 1, 2).setValues([[json, now]]);
+  } else {
+    sheet.appendRow([cleanRoom, json, now]);
+  }
+  return { ok: true, room: cleanRoom, state: merged, updatedAt: now };
+}
+
+function mergeStates_(base, inc) {
+  const out = Object.assign({}, base);
+  ['tickets', 'pinnedMeals', 'vaultRefs', 'checklistMap', 'rainyPlan', 'seqDone'].forEach(function(dictKey) {
+    out[dictKey] = Object.assign({}, base[dictKey] || {});
+    const incDict = inc[dictKey] || {};
+    Object.keys(incDict).forEach(function(k) {
+      const a = out[dictKey][k];
+      const b = incDict[k];
+      if (!a || (b &amp;&amp; (b.ts || 0) &gt;= (a.ts || 0))) {
+        out[dictKey][k] = b;
+      }
+    });
+  });
+  if (inc.notesField &amp;&amp; (!base.notesField || (inc.notesField.ts || 0) &gt;= (base.notesField.ts || 0))) {
+    out.notesField = inc.notesField;
+  }
+  if (Array.isArray(inc.customItems)) {
+    const map = {};
+    (base.customItems || []).concat(inc.customItems).forEach(function(it) { map[it.id] = it; });
+    out.customItems = Object.values(map);
+  }
+  out.updatedAt = Math.max(base.updatedAt || 0, inc.updatedAt || Date.now());
+  return out;
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+
+      <!-- 3. Offline JSON Backup -->
+      <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:16px;padding:12px;">
+        <div style="font-size:12px;font-weight:800;color:#2e1065;margin-bottom:6px;">3. Offline JSON Backup & Home Screen</div>
+        <p style="margin:0 0 8px 0;font-size:11px;color:#4c1d95;">
+          <strong>iPhone:</strong> Safari Share → <em>Add to Home Screen</em>. <strong>Android:</strong> Chrome ⋮ → <em>Add to Home screen</em>.
+        </p>
+        <div style="display:flex;gap:8px;">
+          <button onclick="exportBackupJson()" class="btn-outline-teal" style="flex:1;background:#fff;">⬇️ Export JSON</button>
+          <label class="btn-outline-teal" style="flex:1;background:#fff;text-align:center;">
+            ⬆️ Import JSON
+            <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky App Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 class="header-title"><span>🇸🇬</span><span>Singapore 2026</span></h1>
+          <p class="header-sub">Farhan, Heena & Ayaan (3y) • Dec 21–28</p>
+        </div>
+
+        <div class="header-actions">
+          <button onclick="askGeminiToAdjustPlan()" class="btn-gemini-top">
+            <span>✨</span><span>Ask Gemini</span>
+          </button>
+          <button onclick="toggleModal('sync-modal', true)" class="btn-sync-pill">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-subbar">
+        <div class="hotel-bar">
+          <span>🏨 Hilton Garden Inn Serangoon</span>
+          <button onclick="copyText('Hilton Garden Inn Singapore Serangoon, 3 Belilios Rd, Singapore 219924', 'Hotel address copied for Grab!')" class="btn-mini-glass">Copy Addr</button>
+        </div>
+
+        <div class="mode-switcher">
+          <button id="mode-transit" onclick="setTravelMode('transit')" class="mode-btn active">🚇 MRT/Bus</button>
+          <button id="mode-walking" onclick="setTravelMode('walking')" class="mode-btn">🚶 Walk</button>
+          <button id="mode-driving" onclick="setTravelMode('driving')" class="mode-btn">🚕 Grab</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main-wrap">
+
+    <!-- TAB 1: ITINERARY & LOCAL THINGS TO DO -->
+    <section id="view-itinerary">
+      <div id="day-tabs" class="day-strip"></div>
+      <div id="day-detail-container"></div>
+    </section>
+
+    <!-- TAB 2: FOOD & MALLS PICKER -->
+    <section id="view-food" class="hidden">
+      <div class="card" style="background:linear-gradient(135deg,#fffbeb 0%,#fff7ed 60%,#ffffff 100%);border-color:#fde68a;">
+        <div class="card-header-row">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#78350f;">⚡ Hungry Right Now • Smart Suggestions</div>
+            <p id="hungry-now-subtitle" style="margin:2px 0 0 0;font-size:11px;color:#92400e;">Matched to your active day & meal time</p>
+          </div>
+          <button onclick="pickRandomRestaurant()" class="btn-book-ext" style="border:none;cursor:pointer;">🎲 Quick Pick</button>
+        </div>
+
+        <div id="random-pick-banner" class="hidden" style="background:#fff;border:1px solid #fcd34d;border-radius:16px;padding:12px;margin-top:10px;"></div>
+        <div id="hungry-now-cards" class="hungry-grid"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:14px;font-weight:800;">🥗 Veg Dining, Malls & Haji Lane Directory</span>
+          <button onclick="resetFoodFilters()" style="background:none;border:none;color:var(--teal);font-size:11px;font-weight:800;cursor:pointer;">Reset Filters</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="filter-meal" onchange="renderFoodList()" class="select" style="font-weight:700;">
+            <option value="ALL">🍽️ All Meals & Malls</option>
+            <option value="Breakfast">🌅 Breakfast</option>
+            <option value="Lunch">☀️ Lunch</option>
+            <option value="Dinner">🌙 Dinner</option>
+            <option value="Shopping">🛍️ Malls & Haji Lane</option>
+          </select>
+
+          <select id="filter-area" onchange="renderFoodList()" class="select" style="font-weight:700;">
+            <option value="ALL">📍 All Trip Areas</option>
+            <option value="Little India">Little India / Farrer Park</option>
+            <option value="Haji Lane & Bugis">Haji Lane & Bugis</option>
+            <option value="Marina Bay">Marina Bay / MBS</option>
+            <option value="Mandai">Mandai Wildlife</option>
+            <option value="Sentosa & VivoCity">Sentosa & VivoCity</option>
+            <option value="Botanic Gardens">Botanic Gardens</option>
+            <option value="Orchard Road">Orchard Road Malls</option>
+            <option value="Jewel Changi">Jewel Changi Airport</option>
+          </select>
+        </div>
+
+        <div id="food-tag-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <div id="food-list"></div>
+    </section>
+
+    <!-- TAB 3: TRAVEL WALLET, FX CONVERTER & DOCS -->
+    <section id="view-wallet" class="hidden">
+      <div class="urgent-banner">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span style="display:inline-block;background:rgba(255,255,255,0.22);font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;">
+              ⏰ Action Due: Dec 20, 2026
+            </span>
+            <h2 style="margin:6px 0 4px 0;font-size:17px;font-weight:800;">SG Arrival Card (Mandatory 3 Days Prior)</h2>
+          </div>
+          <span style="font-size:24px;">🛂</span>
+        </div>
+        <p style="margin:0 0 10px 0;font-size:12px;color:#fef3c7;">
+          Submit free online for Farhan, Heena & Ayaan between <strong>Dec 20–21</strong> before boarding IndiGo 6E 1027.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener noreferrer" class="btn-white">Open ICA Portal ↗</a>
+          <button onclick="copyText('219924', 'Postal code 219924 copied!')" class="btn-mini-glass" style="padding:8px 11px;font-size:11px;border-radius:12px;">📋 Postal: 219924</button>
+          <button onclick="copyText('3 Belilios Rd, Singapore 219924', 'Hotel address copied!')" class="btn-mini-glass" style="padding:8px 11px;font-size:11px;border-radius:12px;">📋 Full Address</button>
+        </div>
+      </div>
+
+      <!-- SGD <-> INR Converter -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">💱 Quick SGD ↔ INR Converter</div>
+            <div style="font-size:11px;color:var(--muted);">Instant check for tickets, malls & cash buffer</div>
+          </div>
+          <div style="background:#f1f5f9;padding:4px 9px;border-radius:10px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;">
+            <span>1 S$ =</span>
+            <input id="fx-rate-input" type="number" step="0.1" value="63.5" oninput="convertCurrency('sgd')" style="width:46px;border:1px solid #cbd5e1;border-radius:6px;padding:2px 4px;text-align:center;font-weight:800;color:var(--teal);" />
+            <span>₹</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div style="background:var(--teal-light);border:1px solid var(--teal-border);border-radius:14px;padding:9px;">
+            <label style="font-size:10px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;">Singapore Dollar (SGD)</label>
+            <input id="fx-sgd-input" type="number" value="100" oninput="convertCurrency('sgd')" class="input" style="margin-top:4px;background:#fff;font-size:15px;font-weight:800;" />
+          </div>
+          <div style="background:var(--amber-light);border:1px solid var(--amber-border);border-radius:14px;padding:9px;">
+            <label style="font-size:10px;font-weight:800;color:#92400e;text-transform:uppercase;">Indian Rupee (INR)</label>
+            <input id="fx-inr-input" type="number" value="6350" oninput="convertCurrency('inr')" class="input" style="margin-top:4px;background:#fff;font-size:15px;font-weight:800;" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button onclick="setQuickSgd(33)" class="chip-btn">S$33 (Xmas)</button>
+          <button onclick="setQuickSgd(66)" class="chip-btn">S$66 (Wings)</button>
+          <button onclick="setQuickSgd(124)" class="chip-btn">S$124 (Domes)</button>
+          <button onclick="setQuickSgd(132)" class="chip-btn">S$132 (Birds)</button>
+          <button onclick="setQuickSgd(255)" class="chip-btn">S$255 (Zoo+River)</button>
+        </div>
+      </div>
+
+      <!-- Flights & Hotel -->
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:10px;">✈️ Flights, Hotel & Visas (One-Tap Copy)</div>
+        <div class="grid-2 grid-2-responsive" style="margin-bottom:10px;">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:10px;font-weight:800;color:var(--teal);text-transform:uppercase;">IndiGo PNR</span>
+              <button onclick="copyText('HFKR9K', 'PNR HFKR9K copied!')" style="background:none;border:none;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer;">Copy PNR</button>
+            </div>
+            <div style="font-size:16px;font-weight:800;letter-spacing:0.05em;margin:3px 0;">HFKR9K</div>
+            <div style="font-size:11px;color:#475569;">
+              <strong>Out:</strong> IndiGo 6E 1027 (Dec 21 night)<br/>
+              <strong>Ret:</strong> IndiGo 6E 1028 (Dec 28 eve · T2)
+            </div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:10px;font-weight:800;color:var(--teal);text-transform:uppercase;">Base Hotel</span>
+              <button onclick="copyText('Hilton Garden Inn Singapore Serangoon, 3 Belilios Rd, Singapore 219924', 'Hotel address copied!')" style="background:none;border:none;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer;">Copy Addr</button>
+            </div>
+            <div style="font-size:12px;font-weight:800;margin:3px 0;">Hilton Garden Inn Serangoon</div>
+            <div style="font-size:11px;color:#475569;">
+              3 Belilios Rd, Singapore 219924<br/>
+              <span style="color:#b45309;font-weight:700;">⚠️ Check MakeMyTrip balance due</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--green-light);border:1px solid var(--green-border);border-radius:14px;padding:11px;font-size:12px;color:#14532d;margin-bottom:8px;">
+          <strong>✅ Indian e-Visas Approved:</strong> Carry printed copies for Farhan & Heena + ~SGD $150–200 cash buffer.
+        </div>
+
+        <div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:14px;padding:10px;font-size:11px;color:#334155;">
+          <strong>🚨 Singapore Emergency Numbers:</strong> Police: <strong>999</strong> • Ambulance / Fire: <strong>995</strong> • Indian High Commission SG: <strong>+65 6737 6777</strong>
+        </div>
+      </div>
+
+      <!-- Ticket Confirmation Vault -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">🎟️ Ticket Confirmation Vault</div>
+            <div style="font-size:11px;color:var(--muted);">Order IDs merge conflict-free with Heena's phone</div>
+          </div>
+          <span id="vault-saved-badge" class="badge badge-teal">Synced</span>
+        </div>
+        <div id="vault-tickets-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST & NOTES -->
+    <section id="view-checklist" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:16px;font-weight:800;">✅ Master Trip Checklist</div>
+            <div style="font-size:11px;color:var(--muted);">Synced live between Farhan & Heena</div>
+          </div>
+          <span id="checklist-progress-badge" class="badge badge-teal" style="font-size:12px;padding:5px 11px;">0 / 0 Done</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="checklist-progress-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+
+        <form onsubmit="addChecklistItem(event)" style="display:flex;gap:6px;">
+          <select id="new-item-cat" class="select" style="width:auto;font-weight:700;">
+            <option value="Tickets">🎟️ Tickets</option>
+            <option value="Printouts">🖨️ Printouts</option>
+            <option value="Admin">🛂 Admin</option>
+            <option value="Toddler">🧸 Ayaan</option>
+            <option value="Tech">📱 Tech</option>
+          </select>
+          <input id="new-item-text" type="text" required placeholder="Add checklist item..." class="input" style="flex:1;" />
+          <button type="submit" class="btn-teal">+ Add</button>
+        </form>
+      </div>
+
+      <div id="checklist-container"></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:14px;font-weight:800;">📝 Shared Family Scratchpad</span>
+          <span id="notes-saved-indicator" style="font-size:11px;color:var(--muted);font-weight:600;">Auto-saves live</span>
+        </div>
+        <textarea id="shared-notes-area" rows="4" oninput="handleNotesInput(this.value)" class="textarea" style="background:#fffbeb;" placeholder="Room number, Mustafa/mall shopping list, or diaper/milk reminders..."></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Hotel Directions Button -->
+  <a id="hotel-directions-btn" href="https://www.google.com/maps/dir/?api=1&destination=Hilton+Garden+Inn+Singapore+Serangoon+3+Belilios+Rd+Singapore+219924&travelmode=transit" target="_blank" rel="noopener noreferrer" class="hotel-fab">
+    <span>🏠</span>
+    <span>Hotel Directions</span>
+  </a>
+
+  <!-- Bottom 4-Tab Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-grid">
+      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn active">
+        <span class="nav-icon">🗓️</span>
+        <span>Itinerary</span>
+      </button>
+      <button onclick="switchTab('food')" id="nav-food" class="nav-btn">
+        <span class="nav-icon">🥗</span>
+        <span>Food & Malls</span>
+      </button>
+      <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn">
+        <span class="nav-icon">🪪</span>
+        <span>Wallet/Docs</span>
+      </button>
+      <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn">
+        <span class="nav-icon">✅</span>
+        <span>Checklist</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 8-DAY TRIP DATA (NO AFTERNOON NAPS • HAJI LANE & MALLS ADDED)
+    // =========================================================================
+    const HOTEL_DESTINATION = "Hilton Garden Inn Singapore Serangoon 3 Belilios Rd Singapore 219924";
+
+    const DAYS_DATA = [
+      {
+        id: "day1",
+        dateISO: "2026-12-21",
+        dayLabel: "Day 1",
+        dateShort: "Mon, Dec 21",
+        areaKey: "Little India",
+        title: "Night Arrival & Little India Supper",
+        theme: "IndiGo 6E 1027 (PNR: HFKR9K) • Hotel Check-In & Zero-Commute Veg Supper",
+        mrtBadges: ["Changi Airport MRT CG2", "Little India MRT DT12/NE7 · Exit E"],
+        toddlerBadges: ["🧸 Gate-Check Stroller", "✅ Hotel Confirmed"],
+        pacingNote: "Night arrival check-in at Hilton Garden Inn Serangoon; sleep in slightly Tuesday morning so Ayaan starts refreshed.",
+        prepReminder: "Keep printed e-Visas, return flight PDF, hotel voucher & SG Arrival Card receipts handy at Changi immigration.",
+        localSequenceTitle: "Arrival Night Settling Checklist (Zero-Commute Walk)",
+        localSequenceNote: "Tap each step as you complete it on arrival:",
+        localSequence: [
+          { id: "d1_s1", name: "Check in at Hilton Garden Inn Serangoon (3 Belilios Rd)", tip: "Note room number in Scratchpad; request extra pillows/crib if needed." },
+          { id: "d1_s2", name: "Grab fresh milk, bottled water & toddler snacks nearby", tip: "7-Eleven / minimart along Serangoon Rd right outside the hotel lobby." },
+          { id: "d1_s3", name: "Late Pure Veg Supper at Kailash Parbat or Saravanaa Bhavan", tip: "Kailash Parbat is inside your hotel building; Saravanaa Bhavan is a 4-min walk." }
+        ],
+        activities: [
+          {
+            time: "Night Arrival",
+            name: "IndiGo 6E 1027 (HYD → SIN) & Hilton Garden Inn Check-In",
+            desc: "Board IndiGo 6E 1027 (PNR: HFKR9K) and check in at Hilton Garden Inn Singapore Serangoon (3 Belilios Rd, Little India).",
+            destination: HOTEL_DESTINATION,
+            ticketKey: "hotel",
+            ticketLabel: "Hotel Confirmed (Dec 21–28)",
+            ticketBookedDefault: true
+          },
+          {
+            time: "Supper",
+            name: "Little India Pure Veg Supper",
+            desc: "Easy stroller walk right near the hotel for dinner at Kailash Parbat (in hotel building), Saravanaa Bhavan, or Annapoorna.",
+            destination: "Kailash Parbat Singapore Serangoon Road",
+            ticketKey: null,
+            ticketLabel: "0–4 Min Walk",
+            ticketBookedDefault: true
+          }
+        ],
+        rainyPlan: {
+          title: "Downstairs Hotel Supper (0 Min Walk)",
+          summary: "Stay 100% dry with dinner inside your hotel building at Kailash Parbat Singapore.",
+          activities: [
+            {
+              time: "Supper (Rainy)",
+              name: "Downstairs Dinner at Kailash Parbat Singapore",
+              desc: "Located inside Hilton Garden Inn Singapore Serangoon—zero rain exposure with mild dal khichdi, idlis & chaats.",
+              destination: "Kailash Parbat Singapore Serangoon Road",
+              ticketKey: null,
+              ticketLabel: "0 Min Walk • Indoor",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day2",
+        dateISO: "2026-12-22",
+        dayLabel: "Day 2",
+        dateShort: "Tue, Dec 22",
+        areaKey: "Haji Lane & Bugis",
+        title: "Little India, Haji Lane, Bugis Junction & Marina Bay",
+        theme: "Heritage Walk • Midday AC Mall Break • Golden Hour Haji Lane Murals & Spectra",
+        mrtBadges: ["Bugis MRT DT14/EW12 · Exit B", "Bayfront MRT DT16/CE1 · Exit B"],
+        toddlerBadges: ["🎨 Haji Lane Murals (4:30 PM)", "🛍️ Bugis Junction + MBS Shoppes", "🎆 Free Spectra Show"],
+        pacingNote: "Continuous day rhythm: Morning Little India heritage walk → Midday AC break & lunch at Bugis Junction / MBS Shoppes → Late afternoon Haji Lane (when shops open!) → Evening Marina Bay lights.",
+        prepReminder: "Haji Lane boutiques & cafes open late (around 12 PM–1 PM) and come alive around 4:30 PM–6:30 PM—perfect after midday AC mall time!",
+        localSequenceTitle: "Day 2 Heritage, Malls & Bay Sequence",
+        localSequenceNote: "Follow this smooth Downtown Line (Blue Line) loop from Little India → Bugis → Bayfront:",
+        localSequence: [
+          { id: "d2_s1", name: "9:30 AM: Little India Heritage Walk (Tekka, Tan Teng Niah & Sri Veeramakaliamman)", tip: "Colorful stroller-friendly morning stroll right around your hotel after South Indian breakfast." },
+          { id: "d2_s2", name: "12:00 PM: Bugis Junction & Bugis+ (Midday AC Mall Break & Lunch)", tip: "1 stop on Downtown Line (DT12 → DT14). Glass-covered air-conditioned street mall with wide stroller aisles." },
+          { id: "d2_s3", name: "4:30 PM: Haji Lane, Arab Street & Sultan Mosque (5-Min Walk from Bugis Exit B)", tip: "Best golden-hour time! Explore colorful street murals, indie boutiques & golden-domed Sultan Mosque." },
+          { id: "d2_s4", name: "6:30 PM: The Shoppes at Marina Bay Sands & 8:00 PM Spectra Light & Water Show", tip: "1 stop on Downtown Line (DT14 → DT16 Bayfront Exit B). Dinner at Rasapura Masters + free waterfront Spectra show." }
+        ],
+        activities: [
+          {
+            time: "9:30 AM",
+            name: "Little India Colorful Heritage Walk",
+            desc: "Stroll past the rainbow-painted House of Tan Teng Niah and Sri Veeramakaliamman Temple after breakfast at Saravanaa Bhavan.",
+            destination: "House of Tan Teng Niah Singapore",
+            ticketKey: null,
+            ticketLabel: "Free Walk • 5 Mins from Hotel",
+            ticketBookedDefault: true
+          },
+          {
+            time: "12:00 PM",
+            name: "Bugis Junction & Bugis+ (AC Mall Break & Lunch)",
+            desc: "Cool down indoors at Bugis Junction's air-conditioned glass-roofed shopping street (Bugis MRT DT14/EW12).",
+            destination: "Bugis Junction Singapore",
+            ticketKey: null,
+            ticketLabel: "Free Mall Entry • Full AC",
+            ticketBookedDefault: true
+          },
+          {
+            time: "4:30 PM",
+            name: "Haji Lane, Arab Street & Sultan Mosque (Kampong Glam)",
+            desc: "5-min walk from Bugis MRT Exit B. Vibrant street murals, indie shops, gelato stops & Sultan Mosque plaza.",
+            destination: "Haji Lane Singapore",
+            ticketKey: null,
+            ticketLabel: "Free Stroll • Best 4:30–6:30 PM",
+            ticketBookedDefault: true
+          },
+          {
+            time: "6:30 PM",
+            name: "The Shoppes at Marina Bay Sands & Spectra Light Show",
+            desc: "Indoor luxury mall & canal walk, vegetarian dinner at Rasapura Masters, and the free 8:00 PM Spectra fountain/laser show.",
+            destination: "The Shoppes at Marina Bay Sands",
+            ticketKey: null,
+            ticketLabel: "Free 8:00 PM Spectra Show",
+            ticketBookedDefault: true
+          }
+        ],
+        rainyPlan: {
+          title: "100% Indoor Mall-Hop: Bugis Junction → MBS Shoppes → ArtScience Museum",
+          summary: "Stay completely underground along the Downtown Line (DT12 → DT14 → DT16) connecting Bugis Junction, MBS Shoppes, and ArtScience Museum.",
+          activities: [
+            {
+              time: "11:00 AM (Rainy)",
+              name: "Bugis Junction & Bugis+ Covered Shopping",
+              desc: "Direct underground link from Bugis MRT (DT14/EW12) with family dining and stroller-friendly indoor lanes.",
+              destination: "Bugis Junction Singapore",
+              ticketKey: null,
+              ticketLabel: "Direct MRT Link",
+              ticketBookedDefault: true
+            },
+            {
+              time: "3:00 PM (Rainy)",
+              name: "ArtScience Museum Future World & The Shoppes at MBS",
+              desc: "Interactive digital art installations for Ayaan followed by indoor dinner at Rasapura Masters.",
+              destination: "ArtScience Museum Singapore",
+              ticketKey: null,
+              ticketLabel: "100% Indoor • MBS",
+              ticketBookedDefault: false,
+              bookingUrl: "https://www.marinabaysands.com/museum/exhibitions/future-world.html"
+            }
+          ]
+        }
+      },
+      {
+        id: "day3",
+        dateISO: "2026-12-23",
+        dayLabel: "Day 3",
+        dateShort: "Wed, Dec 23",
+        areaKey: "Mandai",
+        title: "Mandai: Singapore Zoo & River Wonders",
+        theme: "Mandai Wildlife East • Tram Loop, KidzWorld Splash Pad & Giant Pandas",
+        mrtBadges: ["Khatib MRT NS14 · Exit A (Mandai Shuttle)", "GrabFamily (~25 mins from hotel)"],
+        toddlerBadges: ["🏊 PACK SWIMWEAR (KidzWorld)", "🎟️ TO-BOOK · S$255", "📏 1.06m BOAT RULE"],
+        pacingNote: "Full wildlife day at Mandai East: Morning open-air Singapore Zoo + KidzWorld splash pad → Lunch → Afternoon cool, covered River Wonders galleries.",
+        prepReminder: "Unlimited Zoo tram rides are INCLUDED free with admission. Individual Zoo (S$132) + River Wonders (S$123) = S$255 total.",
+        localSequenceTitle: "Mandai East Sequence (Beat the Heat & Crowds)",
+        localSequenceNote: "Best order for Singapore Zoo & River Wonders with a 3-year-old:",
+        localSequence: [
+          { id: "d3_s1", name: "8:30 AM: Singapore Zoo Tram Loop + Free-Ranging Orangutans", tip: "Tram rides are free with admission; fold stroller before boarding." },
+          { id: "d3_s2", name: "10:30 AM: Elephants of Asia, Fragile Forest & KidzWorld Splash Pad", tip: "Let Ayaan cool off at KidzWorld water play (pack swimwear & spare clothes)." },
+          { id: "d3_s3", name: "12:30 PM: Vegetarian Lunch at Ah Meng Restaurant or Copper Chimney", tip: "Ah Meng is inside Zoo; Copper Chimney (Indian veg) is via free M1 shuttle." },
+          { id: "d3_s4", name: "1:45 PM: River Wonders — Giant Panda Forest & Amazon Flooded Forest", tip: "Open 9 AM–6 PM (last entry 5 PM). Skip Amazon River Quest boat (1.06m min height)." }
+        ],
+        activities: [
+          {
+            time: "8:30 AM",
+            name: "Singapore Zoo (Morning Opening + Free Tram)",
+            desc: "Complimentary hop-on/hop-off tram loop, free-ranging Orangutans, Elephants & KidzWorld splash pad.",
+            destination: "Singapore Zoo",
+            ticketKey: "zoo",
+            ticketLabel: "Zoo (2A + 1C) • S$132",
+            priceNote: "S$49×2 Adults + S$34 Child (Age 3) • Tram Included",
+            ticketBookedDefault: false,
+            bookingUrl: "https://buy.mandai.com/web-storefront/en"
+          },
+          {
+            time: "1:45 PM",
+            name: "River Wonders (9:00 AM – 6:00 PM, Last Entry 5:00 PM)",
+            desc: "Shaded boardwalks, AC Giant Panda Forest & Amazon Flooded Forest manatee tank (note: Amazon River Quest boat requires 1.06m height).",
+            destination: "River Wonders Singapore",
+            ticketKey: "river",
+            ticketLabel: "River Wonders (2A + 1C) • S$123",
+            priceNote: "S$45×2 Adults + S$33 Child (Age 3)",
+            ticketBookedDefault: false,
+            bookingUrl: "https://buy.mandai.com/web-storefront/en"
+          }
+        ],
+        rainyPlan: {
+          title: "Covered River Wonders Pavilions + Indoor Mandai West Lunch",
+          summary: "River Wonders connects its Giant Panda and Amazon Flooded Forest domes via sheltered walkways.",
+          activities: [
+            {
+              time: "9:30 AM (Rainy)",
+              name: "River Wonders: Giant Panda Forest & Amazon Flooded Forest",
+              desc: "Spend the rainy morning inside climate-controlled panda & manatee viewing galleries connected by covered walkways.",
+              destination: "River Wonders Singapore",
+              ticketKey: "river",
+              ticketLabel: "90% Covered / Indoor",
+              ticketBookedDefault: false,
+              bookingUrl: "https://buy.mandai.com/web-storefront/en"
+            },
+            {
+              time: "12:30 PM (Rainy)",
+              name: "Indoor Lunch at Copper Chimney (Mandai Wildlife West)",
+              desc: "Take the covered shuttle to Mandai Wildlife West for warm North Indian vegetarian dishes in full AC.",
+              destination: "Copper Chimney Mandai Wildlife West",
+              ticketKey: null,
+              ticketLabel: "Covered Shuttle + AC",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day4",
+        dateISO: "2026-12-24",
+        dayLabel: "Day 4",
+        dateShort: "Thu, Dec 24",
+        areaKey: "Marina Bay",
+        title: "Gardens by the Bay & Christmas Wonderland",
+        theme: "Optimal 5-Stop Conservatory Sequence • MBS Shoppes • 6:30 PM Christmas Wonderland",
+        mrtBadges: ["Little India MRT DT12 · Exit E", "Bayfront MRT DT16/CE1 · Exit B"],
+        toddlerBadges: ["❄️ Cool AC Domes (23°C)", "🦖 Jurassic World Included", "🎄 6:30 PM Session"],
+        pacingNote: "Morning cooled conservatories → Midday AC lunch & indoor canal/Digital Light Canvas play at The Shoppes at MBS → 6:30 PM Christmas Wonderland.",
+        prepReminder: "Jurassic World is INCLUDED in your Flower Dome + Cloud Forest combo (S$124). Book Christmas Wonderland 6:30 PM session by Dec 23 for S$33 advance rate.",
+        localSequenceTitle: "Gardens by the Bay — Optimal 5-Stop Morning Sequence",
+        localSequenceNote: "Follow this exact order to minimize walking & beat midday heat:",
+        localSequence: [
+          {
+            id: "d4_s1",
+            name: "1. Cloud Forest (Arrive 9:00 AM at Opening)",
+            tip: "Start here first while quiet! Cool 23°C–25°C indoor waterfall & misty stroller-accessible aerial ramps (pack a light cardigan)."
+          },
+          {
+            id: "d4_s2",
+            name: "2. Jurassic World: The Experience (Inside Cloud Forest)",
+            tip: "Already inside Cloud Forest & included in your combo ticket—see animatronic dinosaurs along the same route."
+          },
+          {
+            id: "d4_s3",
+            name: "3. Flower Dome (Directly Next Door Under Shared Canopy)",
+            tip: "Step straight across from Cloud Forest exit into Flower Dome to see the festive Christmas Train Show displays."
+          },
+          {
+            id: "d4_s4",
+            name: "4. Green House / Floral Fantasy (At Bayfront Plaza Exit)",
+            tip: "Cloud Forest & Flower Dome ARE the two main cooled greenhouses. If adding Floral Fantasy (separate ticket), visit it at Bayfront Plaza on your way out!"
+          },
+          {
+            id: "d4_s5",
+            name: "5. Water Lily Pond & Dragonfly Lake Walk (On Exit to MBS)",
+            tip: "Walk along the waterfront path toward Bayfront Plaza/MBS for lunch at Rasapura Masters & indoor mall browsing before 6:30 PM Christmas Wonderland."
+          }
+        ],
+        activities: [
+          {
+            time: "9:00 AM",
+            name: "Cloud Forest (with Jurassic World) & Flower Dome Combo",
+            desc: "Follow the 5-stop sequence above: Cloud Forest → Jurassic World → Flower Dome → Water Lily Pond → MBS Shoppes.",
+            destination: "Cloud Forest Gardens by the Bay",
+            ticketKey: "gbtb_domes",
+            ticketLabel: "Domes Combo • S$124",
+            priceNote: "S$46×2 Adults + S$32 Child (Age 3) • Includes Jurassic World",
+            ticketBookedDefault: false,
+            bookingUrl: "https://www.gardensbythebay.com.sg/en/plan-your-visit.html"
+          },
+          {
+            time: "1:30 PM",
+            name: "Midday AC Break: The Shoppes at MBS & Digital Light Canvas",
+            desc: "Cool indoor afternoon at Marina Bay Sands mall—lunch at Rasapura Masters, indoor Sampan boat rides & interactive Digital Light Canvas.",
+            destination: "The Shoppes at Marina Bay Sands",
+            ticketKey: null,
+            ticketLabel: "Indoor AC Mall Break",
+            ticketBookedDefault: true
+          },
+          {
+            time: "6:30 PM",
+            name: "Christmas Wonderland @ Supertree Grove (6:30 PM Session)",
+            desc: "Illuminated light sculptures, 7:10 PM Garden Rhapsody + Blizzard Time snowfall & Flying Santa. Book before Dec 23 (11:59 PM) for S$13 advance adult rate.",
+            destination: "Supertree Grove Gardens by the Bay",
+            ticketKey: "xmas_wonderland",
+            ticketLabel: "Christmas Wonderland • S$33",
+            priceNote: "S$13×2 Adults + S$7 Child (Book before Dec 24 to save S$6)",
+            ticketBookedDefault: false,
+            bookingUrl: "https://christmaswonderland.sg/tickets/"
+          }
+        ],
+        rainyPlan: {
+          title: "100% Indoor Cooled Conservatories + MBS Festive Displays",
+          summary: "Morning Cloud Forest & Flower Dome are completely indoors and rain-proof! If evening rain hits, stay inside MBS Shoppes.",
+          activities: [
+            {
+              time: "9:00 AM (Rainy)",
+              name: "Cloud Forest, Jurassic World & Flower Dome (100% Indoor)",
+              desc: "Both glass conservatories are completely weather-proof and connected via covered walkways to Bayfront MRT.",
+              destination: "Flower Dome Gardens by the Bay",
+              ticketKey: "gbtb_domes",
+              ticketLabel: "100% Indoor Domes",
+              ticketBookedDefault: false,
+              bookingUrl: "https://www.gardensbythebay.com.sg/en/plan-your-visit.html"
+            },
+            {
+              time: "6:30 PM (Rainy)",
+              name: "The Shoppes at MBS Christmas Displays & Rasapura Masters",
+              desc: "Giant indoor festive trees, Digital Light Canvas play for Ayaan, and warm dinner completely indoors.",
+              destination: "The Shoppes at Marina Bay Sands",
+              ticketKey: null,
+              ticketLabel: "100% Sheltered",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day5",
+        dateISO: "2026-12-25",
+        dayLabel: "Day 5",
+        dateShort: "Fri, Dec 25",
+        areaKey: "Sentosa & VivoCity",
+        title: "Sentosa: Oceanarium, VivoCity, Palawan & Wings of Time",
+        theme: "Christmas Day • Underwater Galleries • VivoCity Rooftop • 7:40 PM Fireworks",
+        mrtBadges: ["HarbourFront MRT NE1 · Exit E", "Sentosa Express → Waterfront / Beach Stn"],
+        toddlerBadges: ["🏊 PACK SWIMWEAR (Palawan)", "✅ OCEANARIUM BOOKED", "🎆 WINGS OF TIME (7:40 PM)"],
+        pacingNote: "Full Sentosa & HarbourFront day: Morning Oceanarium → RWS lunch → Midday AC break at VivoCity (Singapore's largest mall) → Palawan Beach → 7:40 PM Wings of Time fireworks.",
+        prepReminder: "Singapore Oceanarium is BOOKED (Ayaan under 4 enters free). Book Wings of Time (7:40 PM show, 20 mins) at Siloso Beach!",
+        localSequenceTitle: "Sentosa & VivoCity Day-to-Night Sequence",
+        localSequenceNote: "Smooth island flow between Waterfront Station, VivoCity & Beach Station:",
+        localSequence: [
+          {
+            id: "d5_s1",
+            name: "10:00 AM: Singapore Oceanarium (Waterfront Station · Booked)",
+            tip: "Arrive at opening for cool indoor manta ray & sea jelly galleries; Ayaan (age 3) enters free."
+          },
+          {
+            id: "d5_s2",
+            name: "12:30 PM: Toddler-Friendly Lunch @ WEAVE / RWS",
+            tip: "Din Tai Fung (veggie buns/fried rice), PUTIEN (free toddler porridge), or MENSHO X (vegan ramen)."
+          },
+          {
+            id: "d5_s3",
+            name: "2:15 PM: VivoCity Mall & Level 3 Sky Park (Midday AC Shopping Break)",
+            tip: "1-stop Sentosa Express ride to HarbourFront/VivoCity (Singapore's largest mall)—AC shopping + rooftop Sky Park wade pool & playground."
+          },
+          {
+            id: "d5_s4",
+            name: "4:45 PM: Palawan Beach & Suspension Bridge (Beach Station)",
+            tip: "Ride Sentosa Express back to Beach Station → free Beach Tram to Palawan's calm lagoon (lifeguards until 7 PM)."
+          },
+          {
+            id: "d5_s5",
+            name: "7:40 PM: Wings of Time Fireworks Symphony @ Siloso Beach (Tickets Needed)",
+            tip: "Daily shows at 7:40 PM & 8:40 PM (20 mins). Arrive at Siloso Beach (next to Beach Station) 15 mins early for the 7:40 PM show!"
+          }
+        ],
+        activities: [
+          {
+            time: "10:00 AM",
+            name: "Singapore Oceanarium (Resorts World Sentosa)",
+            desc: "Air-conditioned underwater galleries, giant ocean panel & sea jellies. 2 Adults booked; Ayaan (age 3) enters free.",
+            destination: "Singapore Oceanarium Resorts World Sentosa",
+            ticketKey: "oceanarium",
+            ticketLabel: "Booked • 2 Adults (Ayaan Free)",
+            ticketBookedDefault: true
+          },
+          {
+            time: "2:15 PM",
+            name: "VivoCity Mall & Level 3 Sky Park (HarbourFront)",
+            desc: "Singapore's largest shopping mall with wide stroller corridors, kid stores, and a free rooftop Sky Park play area.",
+            destination: "VivoCity Singapore",
+            ticketKey: null,
+            ticketLabel: "Free Mall & Sky Park",
+            ticketBookedDefault: true
+          },
+          {
+            time: "4:45 PM",
+            name: "Palawan Beach & Southernmost Point Suspension Bridge",
+            desc: "Free Sentosa Beach Tram from Beach Station to Palawan Beach's calm shallow lagoon & wooden watchtower.",
+            destination: "Palawan Beach Sentosa",
+            ticketKey: null,
+            ticketLabel: "Free Beach & Tram",
+            ticketBookedDefault: true
+          },
+          {
+            time: "7:40 PM",
+            name: "Wings of Time Fireworks Symphony (Siloso Beach)",
+            desc: "Outdoor night show over the sea with lasers, water fountains & fireworks. Daily showtimes: 7:40 PM & 8:40 PM (20 mins duration; 7:40 PM recommended for Ayaan).",
+            destination: "Wings of Time Sentosa",
+            ticketKey: "wings_of_time",
+            ticketLabel: "Tickets Needed • 7:40 PM / 8:40 PM",
+            priceNote: "~S$22 Standard (or ~S$19 online promo) × 3 seats (20-min show)",
+            ticketBookedDefault: false,
+            bookingUrl: "https://www.mountfaberleisure.com/attraction/wings-of-time/"
+          }
+        ],
+        rainyPlan: {
+          title: "Extended Oceanarium + RWS WEAVE & VivoCity Indoor Mall",
+          summary: "If afternoon monsoon rain hits, spend the afternoon inside VivoCity (connected directly to Sentosa Express & HarbourFront MRT).",
+          activities: [
+            {
+              time: "10:00 AM – 2:30 PM (Rainy)",
+              name: "Unhurried Singapore Oceanarium + WEAVE Covered Dining",
+              desc: "Stay inside the AC Oceanarium and step directly into covered WEAVE at RWS for Din Tai Fung or PUTIEN.",
+              destination: "Singapore Oceanarium Resorts World Sentosa",
+              ticketKey: "oceanarium",
+              ticketLabel: "Booked • 100% Indoor",
+              ticketBookedDefault: true
+            },
+            {
+              time: "3:00 PM (Rainy)",
+              name: "VivoCity Mega-Mall (HarbourFront MRT NE1 · Direct Link)",
+              desc: "Take Sentosa Express straight into VivoCity for indoor family shopping & dinner before riding NE1 directly to Little India.",
+              destination: "VivoCity Singapore",
+              ticketKey: null,
+              ticketLabel: "Direct MRT Link Home",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day6",
+        dateISO: "2026-12-26",
+        dayLabel: "Day 6",
+        dateShort: "Sat, Dec 26",
+        areaKey: "Orchard Road",
+        title: "Botanic Gardens & Orchard Road Malls & Lights",
+        theme: "Jacob Ballas Children's Garden • ION Orchard, Takashimaya & Forum • Merlion",
+        mrtBadges: ["Botanic Gardens MRT DT9/CC19 · Exit A", "Orchard MRT NS22/TE14 · Exit E"],
+        toddlerBadges: ["🏊 PACK SWIMWEAR (Jacob Ballas)", "🛍️ ION / Takashimaya / Forum", "🆓 Free Entry"],
+        pacingNote: "Morning shade at Botanic Gardens → Midday AC shopping & veg dim sum along Orchard Road malls → Evening festive lights & Merlion Park.",
+        prepReminder: "Orchard Road's underground walkways connect ION Orchard, Wheelock Place, Shaw House & Ngee Ann City / Takashimaya completely in AC!",
+        localSequenceTitle: "Botanic Gardens & Orchard Malls Sequence",
+        localSequenceNote: "Morning nature + afternoon AC mall-hopping along Singapore's premier shopping street:",
+        localSequence: [
+          { id: "d6_s1", name: "8:30 AM: Jacob Ballas Children's Garden (DT9 Botanic Gardens Exit A)", tip: "Treehouse slides, suspension bridge, sand pit & splash zone (opens 8 AM; free)." },
+          { id: "d6_s2", name: "10:30 AM: Brunch at The Bloomhouse by Little Farms or Daily Ground", tip: "Stroller-friendly pancakes, sourdough & fresh juices right by the garden gate." },
+          { id: "d6_s3", name: "1:00 PM: Orchard Road Malls — ION Orchard, Forum The Shopping Mall & Takashimaya", tip: "Forum has dedicated kids' toy/fashion stores; Takashimaya (Ngee Ann City) has a huge toy department & bookstore." },
+          { id: "d6_s4", name: "5:30 PM: Orchard 'Christmas on A Great Street' Lights & Veg Dinner", tip: "Dine at LingZhi Greens (Liat Towers) or Real Food (Orchard Central), then see festive street lights." }
+        ],
+        activities: [
+          {
+            time: "8:30 AM",
+            name: "Jacob Ballas Children's Garden (Singapore Botanic Gardens)",
+            desc: "Direct Downtown Line from Little India (DT12) to Botanic Gardens (DT9 · Exit A). Treehouse slides, sand pits & water play.",
+            destination: "Jacob Ballas Children's Garden",
+            ticketKey: null,
+            ticketLabel: "Free Entry (Opens 8:00 AM)",
+            ticketBookedDefault: true
+          },
+          {
+            time: "1:00 PM",
+            name: "Orchard Road Malls: ION Orchard, Takashimaya & Forum",
+            desc: "Full AC afternoon exploring ION Orchard, Ngee Ann City / Takashimaya (huge kids' & toy floor), and family-oriented Forum The Shopping Mall.",
+            destination: "ION Orchard Singapore",
+            ticketKey: null,
+            ticketLabel: "AC Shopping & Kids' Floors",
+            ticketBookedDefault: true
+          },
+          {
+            time: "6:00 PM",
+            name: "Orchard Festive Lights & Vegetarian Dinner",
+            desc: "Admire the Orchard Road Christmas arches and enjoy vegetarian dim sum at LingZhi Greens or organic dishes at Real Food.",
+            destination: "LingZhi Vegetarian Liat Towers Orchard",
+            ticketKey: null,
+            ticketLabel: "Free Street Lights",
+            ticketBookedDefault: true
+          }
+        ],
+        rainyPlan: {
+          title: "National Museum Glass Rotunda + 100% Underground Orchard Mall-Hop",
+          summary: "Swap open-air Botanic Gardens for indoor interactive art at National Museum, then walk underground across Orchard Road malls.",
+          activities: [
+            {
+              time: "9:30 AM (Rainy)",
+              name: "National Museum of Singapore (Glass Rotunda & Family Spaces)",
+              desc: "Stroller-friendly indoor galleries with immersive digital nature projections.",
+              destination: "National Museum of Singapore",
+              ticketKey: null,
+              ticketLabel: "100% Indoor Museum",
+              ticketBookedDefault: true
+            },
+            {
+              time: "1:00 PM (Rainy)",
+              name: "Underground Orchard Mall-Hop (ION → Takashimaya → Orchardgateway)",
+              desc: "Walk completely underground from ION Orchard (NS22) through Ngee Ann City/Takashimaya & Orchardgateway (NS23) to Real Food.",
+              destination: "Ngee Ann City Takashimaya Singapore",
+              ticketKey: null,
+              ticketLabel: "100% Underground Link",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day7",
+        dateISO: "2026-12-27",
+        dayLabel: "Day 7",
+        dateShort: "Sun, Dec 27",
+        areaKey: "Mandai",
+        title: "Bird Paradise, City Square Mall & Mustafa",
+        theme: "Mandai West Aviaries • City Square Eco-Mall • Mustafa Souvenirs",
+        mrtBadges: ["Khatib MRT NS14 · Exit A (Mandai Shuttle)", "Farrer Park MRT NE8 · Exit I (City Square Mall)"],
+        toddlerBadges: ["🏊 PACK SWIMWEAR (Egg Splash)", "🎟️ TO-BOOK · S$132", "🛍️ City Square Mall + Mustafa"],
+        pacingNote: "Morning Bird Paradise aviaries & Penguin Cove → Afternoon AC family shopping at City Square Mall & Mustafa Centre → Farewell Little India dinner.",
+        prepReminder: "City Square Mall (1 stop from Little India at Farrer Park NE8) has Decathlon, Toys'R'Us, NTUC FairPrice & indoor kids' rides—right beside Mustafa Centre!",
+        localSequenceTitle: "Bird Paradise & Neighborhood Malls Sequence",
+        localSequenceNote: "Best flow through Mandai Wildlife West & your hotel neighborhood:",
+        localSequence: [
+          { id: "d7_s1", name: "9:00 AM: Wings of Asia & Crimson Wetlands Walk-In Aviaries", tip: "Start in the morning coolness; linked by air-conditioned rest hubs." },
+          { id: "d7_s2", name: "10:30 AM: Wings of the World Show & Egg Splash Water Play", tip: "Catch the morning bird presentation then let Ayaan splash at Egg Splash." },
+          { id: "d7_s3", name: "12:15 PM: Penguin Cove Underwater Viewing & Indoor Lunch", tip: "Dine beside penguins at Penguin Cove Restaurant or at Crimson Restaurant." },
+          { id: "d7_s4", name: "3:30 PM: City Square Mall (Farrer Park MRT NE8) & Mustafa Centre", tip: "AC family mall with Toys'R'Us, Decathlon & kids' play zones, plus Mustafa Centre 5 mins away for souvenirs." }
+        ],
+        activities: [
+          {
+            time: "9:00 AM",
+            name: "Bird Paradise (Mandai Wildlife West)",
+            desc: "8 walk-through aviaries linked by air-conditioned corridors, multi-level Penguin Cove, 10:30 AM bird show & Egg Splash.",
+            destination: "Bird Paradise Singapore",
+            ticketKey: "bird_paradise",
+            ticketLabel: "Bird Paradise (2A + 1C) • S$132",
+            priceNote: "S$49×2 Adults + S$34 Child (Age 3)",
+            ticketBookedDefault: false,
+            bookingUrl: "https://buy.mandai.com/web-storefront/en"
+          },
+          {
+            time: "3:30 PM",
+            name: "City Square Mall (Farrer Park) & Mustafa Centre",
+            desc: "Family-friendly AC eco-mall (Toys'R'Us, Decathlon, supermarket) + 24-hr Mustafa Centre (6-min walk from hotel) for souvenirs.",
+            destination: "City Square Mall Singapore",
+            ticketKey: null,
+            ticketLabel: "10 Min Walk / 1 MRT Stop",
+            ticketBookedDefault: true
+          },
+          {
+            time: "7:00 PM",
+            name: "Farewell South Indian Dinner in Little India",
+            desc: "Celebrate your final night with appam & stew at Podi & Poriyal or classic South Indian meals at Annapoorna.",
+            destination: "Podi & Poriyal Singapore",
+            ticketKey: null,
+            ticketLabel: "6 Min Walk from Hotel",
+            ticketBookedDefault: true
+          }
+        ],
+        rainyPlan: {
+          title: "Penguin Cove Indoor Hub + City Square Mall & Mustafa Centre",
+          summary: "Bird Paradise connects every aviary via AC indoor hubs, and City Square Mall + Mustafa Centre are 100% indoor.",
+          activities: [
+            {
+              time: "9:30 AM (Rainy)",
+              name: "Penguin Cove & Air-Conditioned Aviary Connector Hubs",
+              desc: "Watch penguins underwater inside the multi-story AC Penguin Cove and dine indoors at Crimson Restaurant.",
+              destination: "Penguin Cove Bird Paradise Singapore",
+              ticketKey: "bird_paradise",
+              ticketLabel: "AC Connector Hubs",
+              ticketBookedDefault: false,
+              bookingUrl: "https://buy.mandai.com/web-storefront/en"
+            },
+            {
+              time: "3:00 PM (Rainy)",
+              name: "City Square Mall (Direct MRT NE8 Link) & Mustafa Centre",
+              desc: "Full afternoon indoor mall browsing, arcade/play zones for Ayaan, and souvenir shopping.",
+              destination: "City Square Mall Singapore",
+              ticketKey: null,
+              ticketLabel: "100% Indoor Shopping",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      },
+      {
+        id: "day8",
+        dateISO: "2026-12-28",
+        dayLabel: "Day 8",
+        dateShort: "Mon, Dec 28",
+        areaKey: "Jewel Changi",
+        title: "Jewel Changi Airport & Flight Home",
+        theme: "HSBC Rain Vortex Waterfall • Canopy Park • Departure on IndiGo 6E 1028 (T2)",
+        mrtBadges: ["Changi Airport MRT CG2 (Linked to Jewel)", "Terminal 2 Departure"],
+        toddlerBadges: ["🌊 40m Rain Vortex", "🧳 Early Bag Drop Available"],
+        pacingNote: "Checkout at 12:00 PM → Full afternoon at Jewel Changi Airport (Rain Vortex, Canopy Park & duty-free mall shopping) → Covered walk to Terminal 2.",
+        prepReminder: "Pre-flight vegetarian lunch at Greendot Plus, Briyanis and Kebabs, or KANTIN inside Jewel Changi.",
+        localSequenceTitle: "Jewel Changi & Departure Sequence",
+        localSequenceNote: "Relaxed final afternoon before evening Terminal 2 boarding:",
+        localSequence: [
+          { id: "d8_s1", name: "12:00 PM: Hotel Checkout & Grab to Jewel Changi Airport", tip: "Store bags or check in early at Jewel Early Check-In Lounge (Level 1)." },
+          { id: "d8_s2", name: "1:30 PM: HSBC Rain Vortex Waterfall & Shiseido Forest Valley", tip: "100% indoor climate-controlled waterfall dome—great family photos." },
+          { id: "d8_s3", name: "3:00 PM: Level 5 Canopy Park Play & Pre-Flight Veg Meal", tip: "Dine at Greendot Plus (#B1-297), Briyanis & Kebabs (#03-229), or KANTIN (#05-206)." },
+          { id: "d8_s4", name: "Evening: Covered Linkbridge to Terminal 2 (IndiGo 6E 1028)", tip: "Walk straight from Jewel Level 2/3 into Terminal 2 departure hall (PNR: HFKR9K)." }
+        ],
+        activities: [
+          {
+            time: "1:30 PM",
+            name: "Jewel Changi Airport, Rain Vortex & Canopy Park",
+            desc: "100% indoor climate-controlled waterfall dome, 280+ shops, Shiseido Forest Valley & Level 5 Canopy Park play nets.",
+            destination: "Jewel Changi Airport",
+            ticketKey: null,
+            ticketLabel: "100% Indoor Complex",
+            ticketBookedDefault: true
+          },
+          {
+            time: "Evening",
+            name: "Depart Singapore via Terminal 2 on IndiGo 6E 1028",
+            desc: "Walk via covered linkbridge from Jewel to Terminal 2 for evening return flight to Hyderabad (PNR: HFKR9K).",
+            destination: "Singapore Changi Airport Terminal 2",
+            ticketKey: null,
+            ticketLabel: "Booked • PNR: HFKR9K",
+            ticketBookedDefault: true
+          }
+        ],
+        rainyPlan: {
+          title: "100% Indoor Jewel Changi + Changi Experience Studio",
+          summary: "Jewel Changi Airport and Terminal 2 are completely enclosed and climate-controlled—100% rain-proof!",
+          activities: [
+            {
+              time: "1:30 PM (Rainy)",
+              name: "Jewel Rain Vortex, Canopy Park & Changi Experience Studio",
+              desc: "Interactive digital airport games on Level 4 plus indoor dining at Greendot Plus or KANTIN.",
+              destination: "Jewel Changi Airport",
+              ticketKey: null,
+              ticketLabel: "100% Weather-Proof",
+              ticketBookedDefault: true
+            }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. VEGETARIAN DINING, HAJI LANE & SINGAPORE MALLS DIRECTORY
+    // =========================================================================
+    const FOOD_SPOTS = [
+      // Haji Lane & Bugis
+      {
+        id: "haji-lane-walk",
+        name: "Haji Lane, Arab Street & Sultan Mosque",
+        area: "Haji Lane & Bugis",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["Walkable", "Haji Lane & Malls"],
+        mrtBadge: "DT14 / EW12 · Bugis Exit B (5 min walk)",
+        specialty: "Vibrant Street Murals, Indie Boutiques, Gelato & Sultan Mosque Plaza",
+        kidFriendly: "Best visited 4:30 PM–6:30 PM when shops are open; pedestrian-friendly lane",
+        mapsQuery: "Haji Lane Singapore"
+      },
+      {
+        id: "bugis-junction",
+        name: "Bugis Junction & Bugis+ Malls",
+        area: "Haji Lane & Bugis",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "DT14 / EW12 · Bugis (Direct Underground Link)",
+        specialty: "Air-Conditioned Glass-Covered Shopping Street, Family Dining & Supermarkets",
+        kidFriendly: "Wide stroller aisles, nursing rooms & direct link to Haji Lane",
+        mapsQuery: "Bugis Junction Singapore"
+      },
+      // Little India & Farrer Park
+      {
+        id: "saravanaa-bhavan",
+        name: "Saravanaa Bhavan",
+        area: "Little India",
+        meals: ["Breakfast", "Lunch", "Dinner"],
+        tags: ["Walkable", "Idli/Dosa Mild", "High Chairs", "AC Indoor"],
+        mrtBadge: "DT12 / NE7 · Exit E (4 min walk)",
+        specialty: "Pure Veg South Indian • Mini Idlis, Ghee Roast Dosa, Pongal & Filter Coffee",
+        kidFriendly: "Opens 7:30 AM; mini idlis & plain dosa are soft, mild staples for Ayaan",
+        mapsQuery: "Saravanaa Bhavan Serangoon Road Singapore"
+      },
+      {
+        id: "annapoorna",
+        name: "Annapoorna Original Pure Vegetarian",
+        area: "Little India",
+        meals: ["Breakfast", "Lunch", "Dinner"],
+        tags: ["Walkable", "Idli/Dosa Mild", "AC Indoor"],
+        mrtBadge: "DT12 / NE7 · Exit E (5 min walk)",
+        specialty: "100% Pure Veg • Coimbatore Idli, Vada, Poori Masala & South Indian Meals",
+        kidFriendly: "Opens 8:00 AM; fast service and fresh, non-spicy tiffin items",
+        mapsQuery: "Annapoorna Original Pure Vegetarian Singapore"
+      },
+      {
+        id: "kailash-parbat",
+        name: "Kailash Parbat Singapore",
+        area: "Little India",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "Inside Hotel Bldg (0 min walk)",
+        specialty: "100% Pure Veg • Pav Bhaji, Chole Bhature, Chaats & North/South Indian",
+        kidFriendly: "Zero commute downstairs from your room; mild dal khichdi & paneer",
+        mapsQuery: "Kailash Parbat Singapore Serangoon Road"
+      },
+      {
+        id: "podi-poriyal",
+        name: "Podi & Poriyal",
+        area: "Little India",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "Idli/Dosa Mild", "High Chairs", "AC Indoor"],
+        mrtBadge: "DT12 / NE7 · Exit E (6 min walk)",
+        specialty: "Modern South Indian Veg • Appam, Coconut Stew, Podi Idli & Thalis",
+        kidFriendly: "Spacious stroller-friendly AC dining room; mild coconut milk stew",
+        mapsQuery: "Podi & Poriyal Singapore"
+      },
+      {
+        id: "city-square-mall",
+        name: "City Square Mall & Mustafa Centre",
+        area: "Little India",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "NE8 · Farrer Park Exit I (10 min walk from hotel)",
+        specialty: "Family Eco-Mall (Toys'R'Us, Decathlon, FairPrice) + 24-Hr Mustafa Centre",
+        kidFriendly: "Excellent family nursing rooms, kids' rides & stroller-friendly floors",
+        mapsQuery: "City Square Mall Singapore"
+      },
+      // Marina Bay
+      {
+        id: "mbs-shoppes",
+        name: "The Shoppes at Marina Bay Sands",
+        area: "Marina Bay",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "DT16 / CE1 · Bayfront Exit B (Direct Link)",
+        specialty: "Iconic Waterfront Luxury Mall, Indoor Canal, Digital Light Canvas & Dining",
+        kidFriendly: "Ayaan will love the indoor Sampan boats & interactive Digital Light Canvas",
+        mapsQuery: "The Shoppes at Marina Bay Sands"
+      },
+      {
+        id: "rasapura-masters",
+        name: "Rasapura Masters (Marina Bay Sands)",
+        area: "Marina Bay",
+        meals: ["Lunch", "Dinner"],
+        tags: ["High Chairs", "AC Indoor"],
+        mrtBadge: "DT16 / CE1 · Bayfront Exit B",
+        specialty: "Air-Conditioned Food Hall • Indian Vegetarian Stall, Noodles & Fresh Juices",
+        kidFriendly: "Wide stroller aisles right between Conservatories and Bayfront MRT",
+        mapsQuery: "Rasapura Masters Marina Bay Sands"
+      },
+      // Mandai
+      {
+        id: "ah-meng",
+        name: "Ah Meng Restaurant (Singapore Zoo)",
+        area: "Mandai",
+        meals: ["Breakfast", "Lunch"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "NS14 Khatib Exit A → Mandai Shuttle",
+        specialty: "In-Park Dining • Vegetarian Briyani, Sambar, Paratha & Kids' Meals",
+        kidFriendly: "Air-conditioned break right inside Singapore Zoo entrance plaza",
+        mapsQuery: "Ah Meng Restaurant Singapore Zoo"
+      },
+      {
+        id: "copper-chimney",
+        name: "Copper Chimney (Mandai Wildlife West)",
+        area: "Mandai",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "Mandai West Plaza (Free M1 Shuttle)",
+        specialty: "North Indian & Indo-Chinese • Dal Makhani, Paneer, Naan & Jeera Rice",
+        kidFriendly: "Dedicated vegetarian menu and cool indoor seating between parks",
+        mapsQuery: "Copper Chimney Mandai Wildlife West"
+      },
+      {
+        id: "crimson-restaurant",
+        name: "Crimson Restaurant (Bird Paradise)",
+        area: "Mandai",
+        meals: ["Lunch"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "Inside Bird Paradise (Crimson Wetlands)",
+        specialty: "Scenic Indoor Dining • Vegetarian Set Mains & Pasta",
+        kidFriendly: "Ayaan can watch scarlet ibises and flamingos through the glass while eating",
+        mapsQuery: "Crimson Restaurant Bird Paradise Singapore"
+      },
+      {
+        id: "penguin-cove",
+        name: "Penguin Cove Restaurant (Bird Paradise)",
+        area: "Mandai",
+        meals: ["Lunch"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "Inside Bird Paradise (Penguin Cove)",
+        specialty: "Buffet & Kids' Favorites • Vegetarian Pasta, Fries, Salad & Desserts",
+        kidFriendly: "Dine right next to the underwater penguin viewing tank",
+        mapsQuery: "Penguin Cove Bird Paradise Singapore"
+      },
+      // Sentosa & VivoCity
+      {
+        id: "vivocity-mall",
+        name: "VivoCity Mall & Level 3 Sky Park",
+        area: "Sentosa & VivoCity",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "NE1 / CC29 · HarbourFront (Sentosa Express L3)",
+        specialty: "Singapore's Largest Mall • 300+ Stores, Rooftop Sky Park & Harbourfront Dining",
+        kidFriendly: "Free Level 3 rooftop Sky Park wade pool & playground right outside Sentosa Express",
+        mapsQuery: "VivoCity Singapore"
+      },
+      {
+        id: "din-tai-fung-rws",
+        name: "Din Tai Fung @ WEAVE, Resorts World Sentosa",
+        area: "Sentosa & VivoCity",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "NE1 HarbourFront Exit E → Waterfront Stn",
+        specialty: "Steamed Vegetable & Mushroom Buns, Fried Rice & String Beans",
+        kidFriendly: "Steamed veggie buns and egg fried rice are huge toddler favorites",
+        mapsQuery: "Din Tai Fung Resorts World Sentosa"
+      },
+      {
+        id: "putien-rws",
+        name: "PUTIEN @ Resorts World Sentosa",
+        area: "Sentosa & VivoCity",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "NE1 HarbourFront Exit E → Waterfront Stn",
+        specialty: "Fujian Cuisine • Custom Vegetarian Noodles, Beancurd & Spinach",
+        kidFriendly: "Super baby-friendly staff + complimentary toddler porridge/puree on request",
+        mapsQuery: "PUTIEN Resorts World Sentosa"
+      },
+      {
+        id: "mensho-x-rws",
+        name: "MENSHO X @ WEAVE, Resorts World Sentosa",
+        area: "Sentosa & VivoCity",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "AC Indoor"],
+        mrtBadge: "NE1 HarbourFront Exit E → Waterfront Stn",
+        specialty: "Japanese Ramen • Creamy Vegan / Vegetarian Mushroom Broth Ramen",
+        kidFriendly: "Rich, non-spicy creamy broth & soft noodles easy for 3-year-olds",
+        mapsQuery: "MENSHO X Resorts World Sentosa"
+      },
+      // Botanic Gardens
+      {
+        id: "bloomhouse-botanic",
+        name: "The Bloomhouse by Little Farms",
+        area: "Botanic Gardens",
+        meals: ["Breakfast", "Lunch"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "DT9 / CC19 · Botanic Gardens Exit A",
+        specialty: "Wholesome Cafe • Pancakes, Avocado Sourdough, Smoothies & Pasta",
+        kidFriendly: "Dedicated stroller parking and kids' brunch plates",
+        mapsQuery: "Little Farms Botanic Gardens Singapore"
+      },
+      {
+        id: "daily-ground",
+        name: "Daily Ground (Botanic Gardens MRT)",
+        area: "Botanic Gardens",
+        meals: ["Breakfast", "Lunch"],
+        tags: ["Walkable", "AC Indoor"],
+        mrtBadge: "DT9 · Botanic Gardens Exit A (4 min walk)",
+        specialty: "Artisanal Bakery & Cafe • Croissants, Eggs, Sourdough & Veg Bowls",
+        kidFriendly: "Easy stop right before or after Jacob Ballas Children's Garden",
+        mapsQuery: "Daily Ground Singapore"
+      },
+      // Orchard Road Malls
+      {
+        id: "orchard-malls",
+        name: "ION Orchard, Takashimaya & Forum The Shopping Mall",
+        area: "Orchard Road",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "NS22 / TE14 · Orchard Exit E (Underground Link)",
+        specialty: "Iconic Orchard Road Malls • Kids' Toy Floors, Flagship Stores & Festive Lights",
+        kidFriendly: "Forum The Shopping Mall is dedicated to kids/families; Takashimaya has huge toy floors",
+        mapsQuery: "ION Orchard Singapore"
+      },
+      {
+        id: "lingzhi-greens",
+        name: "LingZhi Greens (Liat Towers, Orchard)",
+        area: "Orchard Road",
+        meals: ["Lunch", "Dinner"],
+        tags: ["High Chairs", "AC Indoor"],
+        mrtBadge: "NS22 / TE14 · Orchard Exit E",
+        specialty: "100% Vegetarian Chinese & Dim Sum • Steamed Buns, Truffle Fried Rice",
+        kidFriendly: "100% meat-free kitchen, quiet booths & high chairs",
+        mapsQuery: "LingZhi Vegetarian Liat Towers Orchard"
+      },
+      {
+        id: "real-food-orchard",
+        name: "Real Food @ Orchard Central",
+        area: "Orchard Road",
+        meals: ["Breakfast", "Lunch", "Dinner"],
+        tags: ["High Chairs", "AC Indoor"],
+        mrtBadge: "NS23 · Somerset (Underground Link)",
+        specialty: "Organic Meat-Free Cafe • Dumpling Soup, Pesto Pasta & Pancakes",
+        kidFriendly: "Spacious seating, clean preservative-free food & kids' portions",
+        mapsQuery: "Real Food Orchard Central Singapore"
+      },
+      // Jewel Changi
+      {
+        id: "jewel-changi-mall",
+        name: "Jewel Changi Airport Mall & Canopy Park",
+        area: "Jewel Changi",
+        meals: ["Shopping", "Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor", "Haji Lane & Malls"],
+        mrtBadge: "CG2 · Changi Airport MRT (Direct Link)",
+        specialty: "40m Indoor Rain Vortex, 280+ Shops, Pokemon Center & Level 5 Canopy Park",
+        kidFriendly: "100% climate-controlled indoor garden mall connected to Terminal 2",
+        mapsQuery: "Jewel Changi Airport"
+      },
+      {
+        id: "greendot-jewel",
+        name: "Greendot Plus @ Jewel Changi Airport",
+        area: "Jewel Changi",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "CG2 · Changi Airport MRT (#B1-297)",
+        specialty: "100% Meat-Free Asian • Bento Bowls, Sesame Noodles & Herbal Soup",
+        kidFriendly: "Fast, healthy pre-flight meal steps from Rain Vortex",
+        mapsQuery: "Greendot Jewel Changi Airport"
+      },
+      {
+        id: "briyanis-kebabs-jewel",
+        name: "Briyanis and Kebabs @ Jewel Changi",
+        area: "Jewel Changi",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "AC Indoor"],
+        mrtBadge: "CG2 · Changi Airport MRT (#03-229)",
+        specialty: "Indian Cuisine • Paneer Tikka, Vegetable Dum Briyani, Dal & Naan",
+        kidFriendly: "Comforting Indian flavors before boarding IndiGo 6E 1028",
+        mapsQuery: "Briyanis and Kebabs Jewel Changi Airport"
+      },
+      {
+        id: "kantin-jewel",
+        name: "KANTIN @ Jewel Changi Airport",
+        area: "Jewel Changi",
+        meals: ["Lunch", "Dinner"],
+        tags: ["Walkable", "High Chairs", "AC Indoor"],
+        mrtBadge: "CG2 · Changi Airport MRT (#05-206)",
+        specialty: "Borneo Dining • Vegetarian Fried Rice, Stir-Fried Greens & Noodles",
+        kidFriendly: "Right beside Canopy Park play area on Level 5",
+        mapsQuery: "KANTIN Jewel Changi Airport"
+      }
+    ];
+
+    const VAULT_ITEMS_META = [
+      { key: "flight_pnr", title: "IndiGo 6E 1027 / 6E 1028 (HYD ↔ SIN)", subtitle: "Dec 21 Night & Dec 28 Evening (Terminal 2)", defaultRef: "PNR: HFKR9K" },
+      { key: "hotel_mmt", title: "Hilton Garden Inn Singapore Serangoon", subtitle: "Dec 21–28 • Twin Deluxe City View (3 Belilios Rd)", defaultRef: "MakeMyTrip — Check Balance Due" },
+      { key: "evisas", title: "Singapore e-Visas (Farhan & Heena)", subtitle: "Status: Approved • Carry printed copies", defaultRef: "Approved & Printed" },
+      { key: "oceanarium_tix", title: "Singapore Oceanarium (Fri, Dec 25 · 10:00 AM)", subtitle: "2 Adults Booked • Ayaan (Age 3) Free", defaultRef: "Booked — Add Order ID here" },
+      { key: "wings_tix", title: "Wings of Time Fireworks (Fri, Dec 25 · 7:40 PM)", subtitle: "Siloso Beach • 20-min show (7:40 PM / 8:40 PM)", defaultRef: "Tickets Needed (~S$22/pax)" },
+      { key: "mandai_tix", title: "Zoo + River Wonders (Dec 23) & Bird Paradise (Dec 27)", subtitle: "2 Adults + 1 Child (Age 3) • Tram/Shuttle Included", defaultRef: "Pending Booking (S$255 + S$132)" },
+      { key: "gbtb_tix", title: "Gardens by the Bay Domes + Christmas Wonderland (Dec 24)", subtitle: "Cloud Forest (with Jurassic World) + Flower Dome + 6:30 PM", defaultRef: "Pending Booking (S$124 + S$33)" }
+    ];
+
+    const DEFAULT_CHECKLIST_ITEMS = [
+      { id: "c1", cat: "Admin", text: "Passports valid for 6
